@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Projects | Nicholas Pacl</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="robots" content="index,follow">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+      :root {
+        --bg-obsidian: #050b14;
+        --bg-teal: #0a192f;
+        --accent-cobalt: #3b82f6;
+        --accent-magenta: #d946ef; /* Nod to Standarin's UI colors */
+        --accent-cyan: #06b6d4;    /* Nod to Standarin's UI colors */
+        --text-main: #ffffff;
+        --text-muted: #cbd5e1;
+        --glass-bg: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.08);
+      }
+      
+      body {
+        background: linear-gradient(135deg, var(--bg-obsidian), var(--bg-teal)) !important;
+        background-attachment: fixed !important;
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        color: var(--text-main);
+      }
+
+      /* Typography */
+      h1, h2, h3, h4, .brand-name {
+        color: var(--text-main) !important;
+        font-family: 'Poppins', sans-serif;
+      }
+      p, span, li, .nav-link {
+        color: var(--text-muted) !important;
+        line-height: 1.7 !important;
+      }
+
+      /* Glassmorphism Elements */
+      .gjs-t-border, .project-card, .feature-card {
+        background: var(--glass-bg) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid var(--glass-border) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2) !important;
+      }
+
+      /* Standarin Specific Gradient Text */
+      .standarin-title {
+        background: linear-gradient(to right, var(--accent-cyan), var(--accent-magenta));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+        font-size: 2.5rem;
+      }
+
+      /* Buttons */
+      .hero-primary-cta {
+        background-color: var(--accent-cobalt) !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 14px 28px !important;
+        text-decoration: none !important;
+        font-weight: 600;
+        box-shadow: 0 0 15px rgba(59, 130, 246, 0.4) !important;
+        transition: all 0.3s ease !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .hero-primary-cta:hover {
+        box-shadow: 0 0 25px rgba(59, 130, 246, 0.7) !important;
+        background-color: #2563eb !important;
+        transform: translateY(-2px);
+        color: white !important;
+      }
+      
+      a { text-decoration: none; }
+      a:hover, .nav-link:hover { color: var(--accent-cobalt) !important; }
+
+      /* Fix Icon Colors */
+      img[src*="iconify"] { filter: invert(50%) sepia(90%) saturate(300%) hue-rotate(190deg) brightness(100%) !important; }
+      
+      /* Clean Nav */
+      .header-navbar {
+        background: rgba(5, 11, 20, 0.5) !important;
+        backdrop-filter: blur(16px) !important;
+        border-bottom: 1px solid var(--glass-border) !important;
+        position: sticky; top: 0; z-index: 50;
+      }
+
+      /* Layout Utilities */
+      .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+      
+      /* Collage Grid Styles */
+      .collage-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .collage-item {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        background: #0a0a0a; /* Fallback for transparency */
+      }
+      .collage-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+      .collage-item:hover img {
+        transform: scale(1.05);
+      }
+      .span-2 {
+        grid-column: span 2;
+      }
+
+      @media (max-width: 768px) { 
+        .grid-2 { grid-template-columns: 1fr; gap: 2rem; } 
+      }
+    </style>
+  </head>
+  
+  <body class="body">
+    <header class="header-navbar">
+      <div class="header-container" style="max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;">
+        <a href="./index.html" class="group brand-link" style="display: flex; align-items: center; gap: 1rem;">
+          <img src="https://api.iconify.design/lucide-cpu.svg?color=white" alt="CPU Icon" width="24"/>
+          <div style="display: flex; flex-direction: column;">
+            <span class="brand-name" style="font-size: 1.25rem;">Nicholas Pacl</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Strategy • Technology • Operations</span>
+          </div>
+        </a>
+        <nav role="navigation" style="display: flex; gap: 1.5rem;">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./about-me.html" class="nav-link">About</a>
+          <a href="./projects.html" class="nav-link" style="border-bottom: 2px solid #3b82f6; color: white !important;">Projects</a>
+          <a href="./blog-homepage.html" class="nav-link">Blog</a>
+          <a href="./interactive-resume.html" class="nav-link">Resume</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section style="text-align: center; padding: 4rem 2rem 1rem 2rem;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Featured Work</h1>
+        <p style="max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Building tools at the intersection of technology, language, and operational efficiency.</p>
+      </section>
+
+      <section class="container">
+        <div class="gjs-t-border project-card" style="padding: 3rem;">
+          <div class="grid-2">
+            <div>
+              <span style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-cyan);">Live Web App</span>
+              <h2 class="standarin-title" style="margin: 0.5rem 0 1rem 0;">STANDARIN</h2>
+              <p style="font-size: 1.1rem; font-weight: 500; color: white !important; margin-bottom: 1rem;">Cultivate Fluency in Traditional Chinese</p>
+              <p style="margin-bottom: 2rem;">
+                Born out of my own experience studying in Taipei, Standarin is an AI-powered language platform designed specifically for learners tackling the rigorous TOCFL framework. It bridges the gap between static vocabulary lists and dynamic reading comprehension.
+              </p>
+              
+              <a href="https://stando-mando.web.app" target="_blank" rel="noopener noreferrer" class="hero-primary-cta">
+                <img src="https://api.iconify.design/lucide-external-link.svg?color=white" width="18" style="filter: none !important;"/>
+                Launch App
+              </a>
+              
+              <div style="margin-top: 2rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="padding: 4px 12px; border-radius: 20px; border: 1px solid var(--glass-border); font-size: 0.8rem;">GenAI / LLMs</span>
+                <span style="padding: 4px 12px; border-radius: 20px; border: 1px solid var(--glass-border); font-size: 0.8rem;">Gamification UI</span>
+                <span style="padding: 4px 12px; border-radius: 20px; border: 1px solid var(--glass-border); font-size: 0.8rem;">Web App</span>
+              </div>
+            </div>
+
+            <div class="collage-grid">
+              <div class="collage-item span-2">
+                <img src="./Standarin.png" alt="Standarin Logo and Get Started" />
+              </div>
+              
+              <div class="collage-item">
+                <img src="./Standarin 1.png" alt="Standarin Training Hub Dashboard" />
+              </div>
+              
+              <div class="collage-item">
+                <img src="./Standarin 2.png" alt="Standarin Vocabulary Library" />
+              </div>
+
+              <div class="collage-item span-2">
+                <img src="./Standarin 3.png" alt="Standarin Trophy Case and Streaks" />
+              </div>
+            </div>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 3rem 0;" />
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            
+            <div class="feature-card" style="padding: 1.5rem;">
+              <img src="https://api.iconify.design/lucide-flame.svg?color=white" width="24" style="margin-bottom: 1rem;"/>
+              <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Gamified Consistency</h3>
+              <p style="font-size: 0.9rem;">To counter the grind of character memorization, the app features a robust "Training Hub" with daily streaks, experience points (XP), and an unlockable Trophy Case to maintain user motivation.</p>
+            </div>
+
+            <div class="feature-card" style="padding: 1.5rem;">
+              <img src="https://api.iconify.design/lucide-book-open-check.svg?color=white" width="24" style="margin-bottom: 1rem;"/>
+              <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">AI Reading Forge</h3>
+              <p style="font-size: 0.9rem;">A dynamic tool that leverages generative AI to instantly create Traditional Chinese reading passages tailored strictly to the user's exact TOCFL Band, ensuring perfectly leveled comprehensible input.</p>
+            </div>
+
+            <div class="feature-card" style="padding: 1.5rem;">
+              <img src="https://api.iconify.design/lucide-bar-chart-3.svg?color=white" width="24" style="margin-bottom: 1rem;"/>
+              <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Granular Progress Tracking</h3>
+              <p style="font-size: 0.9rem;">The Vocabulary Library organizes over 6,700 words across structured tiers (Bands A, B, C), giving learners deep visibility into their mastery percentages and remaining goals.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+      
+      <section style="text-align: center; padding: 4rem 2rem; border-top: 1px solid var(--glass-border); margin-top: 4rem; background: rgba(5,11,20,0.3);">
+        <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">More Infrastructure Projects Incoming...</h3>
+        <p style="max-width: 500px; margin: 0 auto; margin-bottom: 2rem;">Currently transitioning from software back into hardware and operations. Future projects exploring Edge AI, ESP32 integrations, and IoT architecture will be documented here.</p>
+      </section>
+
+    </main>
+
+    <footer style="background: rgba(5, 11, 20, 0.5); backdrop-filter: blur(16px); border-top: 1px solid var(--glass-border); padding: 2rem; text-align: center;">
+      <div style="max-width: 1200px; margin: 0 auto;">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+          <img alt="Logo" src="https://api.iconify.design/lucide-cpu.svg?color=%233b82f6" width="24"/>
+          <span style="color: #fff; font-weight: 600;">Nicholas Pacl</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">© 2026 Nicholas Pacl. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

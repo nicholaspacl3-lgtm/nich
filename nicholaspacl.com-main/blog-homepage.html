@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Blog | Nicholas Pacl</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="robots" content="index,follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="./style.css">
+    
+    <style>
+      :root {
+        --bg-obsidian: #050b14;
+        --bg-teal: #0a192f;
+        --accent-cobalt: #3b82f6;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --glass-bg: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.08);
+      }
+      body {
+        background: linear-gradient(135deg, var(--bg-obsidian), var(--bg-teal));
+        background-attachment: fixed;
+        color: var(--text-main);
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+      }
+      /* Glassmorphism utility */
+      .gjs-t-border, .post-card, .filter-bar, .subscribe-card {
+        background: var(--glass-bg) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid var(--glass-border) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
+        color: var(--text-main);
+        transition: transform 0.3s ease, border-color 0.3s ease;
+      }
+      .post-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-cobalt) !important;
+      }
+      h1, h2, h3, h4, .brand-name, .nav-link, .post-title {
+        color: #ffffff !important;
+        font-family: 'Poppins', sans-serif;
+      }
+      p, .section-subtitle, .post-excerpt, .brand-tagline, .meta-badge {
+        color: var(--text-muted) !important;
+        line-height: 1.6;
+      }
+      /* Buttons and Links */
+      .hero-primary-cta {
+        background-color: var(--accent-cobalt) !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 12px 24px !important;
+        text-decoration: none !important;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+        display: inline-block;
+      }
+      .hero-primary-cta:hover {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+        background-color: #2563eb !important;
+      }
+      .read-link {
+        color: var(--accent-cobalt) !important;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .filter-chip {
+        padding: 6px 16px;
+        border-radius: 20px;
+        border: 1px solid var(--glass-border);
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+      }
+      .filter-chip:hover, .filter-chip.active {
+        border-color: var(--accent-cobalt);
+        color: #fff;
+        background: rgba(59, 130, 246, 0.1);
+      }
+      .subscribe-input {
+        background: rgba(0,0,0,0.3);
+        border: 1px solid var(--glass-border);
+        color: white;
+        padding: 12px;
+        border-radius: 8px;
+        width: 100%;
+        margin-bottom: 1rem;
+      }
+      .subscribe-input:focus {
+        outline: none;
+        border-color: var(--accent-cobalt);
+      }
+    </style>
+  </head>
+  <body class="body-root">
+    
+    <header class="navbar-section" style="border-bottom: 1px solid var(--glass-border); background: rgba(5, 11, 20, 0.5); backdrop-filter: blur(16px);">
+      <div class="header-container" style="max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;">
+        <a href="./index.html" class="group brand-link" style="text-decoration: none; display: flex; align-items: center; gap: 1rem;">
+          <div class="brand-mark">
+            <img src="https://api.iconify.design/lucide-cpu.svg?color=white" alt="CPU Icon" width="24"/>
+          </div>
+          <div class="brand-text" style="display: flex; flex-direction: column;">
+            <span class="brand-name" style="font-size: 1.25rem;">Nicholas Pacl</span>
+            <span class="brand-tagline" style="font-size: 0.8rem;">Strategy • Technology • Operations</span>
+          </div>
+        </a>
+        <nav role="navigation" style="display: flex; gap: 1.5rem;">
+          <a href="./index.html" class="nav-link" style="text-decoration: none;">Home</a>
+          <a href="./about-me.html" class="nav-link" style="text-decoration: none;">About</a>
+          <a href="./projects.html" class="nav-link" style="text-decoration: none;">Projects</a>
+          <a href="./blog-homepage.html" class="nav-link" style="text-decoration: none; border-bottom: 2px solid var(--accent-cobalt);">Blog</a>
+          <a href="./interactive-resume.html" class="nav-link" style="text-decoration: none;">Resume</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1200px; margin: 0 auto; padding: 4rem 2rem;">
+      
+      <section style="text-align: center; margin-bottom: 4rem;">
+        <h1 style="font-size: 3rem; margin-bottom: 1rem;">Insights & Essays</h1>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Observations on semiconductor innovation, global supply chain operations, and navigating cross-cultural business matrices.</p>
+        
+        <div class="filter-bar" style="margin-top: 2rem; padding: 1rem; display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+            <a href="#" class="filter-chip active">All Posts</a>
+            <a href="#" class="filter-chip">Strategy & Ops</a>
+            <a href="#" class="filter-chip">Edge AI & Tech</a>
+            <a href="#" class="filter-chip">Culture & Leadership</a>
+        </div>
+      </section>
+
+      <section class="cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+        
+        <article class="post-card" style="padding: 2rem; display: flex; flex-direction: column;">
+          <div style="flex: 1; display: flex; flex-direction: column;">
+            <div style="margin-bottom: 1rem; font-size: 0.9rem;">
+              <span style="color: var(--accent-cobalt); font-weight: 600;">Culture & Leadership</span>
+              <span style="margin: 0 0.5rem; color: var(--text-muted);">•</span>
+              <span style="color: var(--text-muted);">7 min read</span>
+            </div>
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Navigating the Dynamic Matrix of Taiwan’s Business Culture</h3>
+            <p style="flex: 1;">A plain‑spoken guide to seeing how a company works as a whole, reading what people need, and making choices that different teams can agree on and follow—especially in Taiwan’s workplaces.</p>
+            <div style="margin-top: 1.5rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+              <a href="./navigating-the-dynamic-matrix.html" class="read-link">Read article →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" style="padding: 2rem; display: flex; flex-direction: column;">
+          <div style="flex: 1; display: flex; flex-direction: column;">
+            <div style="margin-bottom: 1rem; font-size: 0.9rem;">
+              <span style="color: var(--accent-cobalt); font-weight: 600;">Strategy & Ops</span>
+              <span style="margin: 0 0.5rem; color: var(--text-muted);">•</span>
+              <span style="color: var(--text-muted);">6 min read</span>
+            </div>
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">From Devices to Data Platforms</h3>
+            <p style="flex: 1;">An overview of the medical device industry, regulatory compliance pathways, and how modern hardware companies are pivoting to recurring data-driven business models.</p>
+            <div style="margin-top: 1.5rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+              <a href="./from-devices-to-data-platforms.html" class="read-link">Read article →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" style="padding: 2rem; display: flex; flex-direction: column;">
+          <div style="flex: 1; display: flex; flex-direction: column;">
+            <div style="margin-bottom: 1rem; font-size: 0.9rem;">
+              <span style="color: var(--accent-cobalt); font-weight: 600;">Edge AI & Tech</span>
+              <span style="margin: 0 0.5rem; color: var(--text-muted);">•</span>
+              <span style="color: var(--text-muted);">5 min read</span>
+            </div>
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Quantum Computing in Plain English</h3>
+            <p style="flex: 1;">A simple look at what makes a quantum computer different, how it explores multiple possibilities simultaneously, and where it intersects with edge computing in real-world scenarios.</p>
+            <div style="margin-top: 1.5rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+              <a href="./quantum-computing-in-plain-english.html" class="read-link">Read article →</a>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <section style="margin-top: 5rem; text-align: center;">
+        <div class="subscribe-card" style="max-width: 600px; margin: 0 auto; padding: 3rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Stay Updated</h2>
+            <p style="margin-bottom: 2rem;">Get my latest essays on operations, AI, and cross-cultural tech sent directly to your inbox. No spam, just signal.</p>
+            <form style="display: flex; flex-direction: column; align-items: center;">
+                <input type="email" placeholder="Enter your email address" class="subscribe-input"/>
+                <button type="submit" class="hero-primary-cta" style="width: 100%; cursor: pointer;">Subscribe</button>
+            </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer style="padding: 2rem; text-align: center; border-top: 1px solid var(--glass-border); background: rgba(5, 11, 20, 0.5);">
+      <div style="max-width: 1200px; margin: 0 auto;">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+          <img alt="Logo" src="https://api.iconify.design/lucide-cpu.svg?color=%233b82f6" width="24"/>
+          <span style="color: #fff; font-weight: 600; font-family: 'Poppins', sans-serif;">Nicholas Pacl</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">© 2026 Nicholas Pacl. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
